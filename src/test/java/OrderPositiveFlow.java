@@ -12,21 +12,27 @@ import pages.OrderPage;
 public class OrderPositiveFlow {
     private WebDriver driver;
 
-    @BeforeEach
-    public void createDriver() {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
-        driver = new ChromeDriver(options);
-//                FirefoxOptions options = new FirefoxOptions();
-//                options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
-//                driver = new FirefoxDriver(options);
 
-
+    public void createDriver(String browser) {
+        switch (browser) {
+            case "chrome":
+                ChromeOptions chromeOptions = new ChromeOptions();
+                chromeOptions.addArguments("--no-sandbox", "--disable-dev-shm-usage");
+                driver = new ChromeDriver(chromeOptions);
+                break;
+            case "firefox":
+                FirefoxOptions firefoxOptions = new FirefoxOptions();
+                firefoxOptions.addArguments("--no-sandbox", "--disable-dev-shm-usage");
+                driver = new FirefoxDriver(firefoxOptions);
+                break;
+            default: throw new AssertionError("Неизвестный браузер");
+        }
         driver.get("https://qa-scooter.education-services.ru/");
     }
 
     @Test
     public void checkPositiveFlowFromOrderButtonAbove() {
+        createDriver("chrome");
         MainPage mainPage = new MainPage(driver);
         mainPage.clickOrderButtonAbove();
         OrderPage orderPage = new OrderPage(driver);
@@ -40,6 +46,7 @@ public class OrderPositiveFlow {
 
     @Test
     public void checkPositiveFlowFromOrderButtonBelow() {
+        createDriver("chrome");
         MainPage mainPage = new MainPage(driver);
         mainPage.clickOnCookiesButton();
         mainPage.scrollToOrderButtonBelow();
